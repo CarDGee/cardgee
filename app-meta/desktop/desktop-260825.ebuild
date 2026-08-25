@@ -16,7 +16,8 @@ RDEPEND="
 
   alacritty? ( x11-terms/alacritty )
   
-  appimage? ( app-misc/appimagelauncher-bin )
+  appimage? ( dev-libs/libthai
+	sys-fs/fuse:0 )
 
 	app-meta/base
 
@@ -31,8 +32,6 @@ RDEPEND="
   contacts? ( gnome-extra/gnome-contacts )
   
   deluge? ( net-p2p/deluge )
-  
-	dev-libs/libthai
 
   epiphany? ( www-client/epiphany )
   
@@ -57,8 +56,7 @@ RDEPEND="
   	media-gfx/shotwell
   	media-gfx/simple-scan
   	sys-apps/gnome-disk-utility
-  	x11-wm/mutter
-  	)
+  	x11-wm/mutter )
   	
   gnome-terminal? ( x11-terms/gnome-terminal )
   
@@ -69,8 +67,7 @@ RDEPEND="
   hyprland? ( gui-libs/xdg-desktop-portal-hyprland
 	gui-wm/hyprland
 	sys-auth/hyprpolkitagent
-	x11-misc/xdg-user-dirs
-	)
+	x11-misc/xdg-user-dirs )
 
   k3b? ( kde-apps/k3b )
 
@@ -82,8 +79,7 @@ RDEPEND="
 	kde-apps/kcalc
 	kde-apps/konsole
 	kde-apps/kwrite
-	kde-apps/okular
-	)
+	kde-apps/okular )
 
   kdeconnect? ( kde-misc/kdeconnect )
 
@@ -127,8 +123,7 @@ RDEPEND="
 
   ollama? (
 	sci-ml/ollama
-    nvidia? ( dev-util/nvidia-cuda-toolkit )
-	)
+    nvidia? ( dev-util/nvidia-cuda-toolkit ) )
   
   papers? ( app-text/papers ) 
 

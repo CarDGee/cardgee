@@ -29,7 +29,3 @@ emerge --sync cardgee
 ```
 
 ---
-
-## 🐛 Reporting Issues
-
-Found something broken? [Open an issue](https://github.com/CarDGee/cardgee/issues) — no guarantees, but I'll take a look when I can.
