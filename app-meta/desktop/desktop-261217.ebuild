@@ -10,7 +10,7 @@ HOMEPAGE="https://github.com/CarDGee/cardgee"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="alacritty appimage atril bottom calendar cava contacts deluge games geany graphics epiphany gnome gnome-terminal gnome-text-editor hyprland k3b kcdemu kde kdeconnect keepassxc kid3 kitty ktorrent mate-apps maps mpd mpv music nautilus nemo nerd networkmanager nicotine nvidia ollama papers qbittorrent qtile signal sweeper syncthing video virt-manager waybar weather webapp winboat"
+IUSE="alacritty appimage atril bottom calendar cava contacts deluge games geany graphics epiphany gnome gnome-terminal gnome-text-editor hyprland k3b kcdemu kde kdeconnect keepassxc kid3 kitty ktorrent mate-apps maps mpd mpv music nautilus nemo nerd networkmanager nicotine nvidia ollama papers qbittorrent qtile qtile-animations signal sweeper syncthing video virt-manager waybar weather webapp winboat"
 
 RDEPEND="
 
@@ -130,6 +130,14 @@ RDEPEND="
   qbittorrent? ( net-p2p/qbittorrent )
   
   qtile? ( x11-wm/qtile
+  	dev-python/psutil
+  	gui-apps/wlr-randr
+  	gui-libs/xdg-desktop-portal-wlr
+  	x11-libs/libnotify
+	x11-misc/dunst
+	x11-misc/xdg-user-dirs )
+
+ qtile-animations? ( x11-wm/qtile-gurjaka
   	dev-python/psutil
   	gui-apps/wlr-randr
   	gui-libs/xdg-desktop-portal-wlr
