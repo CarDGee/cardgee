@@ -11,17 +11,22 @@ PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 git-r3 virtualx
 
-DESCRIPTION="A full-featured, hackable tiling window manager written in Python using the Gurjaka's animations-wlroots branch"
+DESCRIPTION="A full-featured, hackable tiling window manager written in Python"
 HOMEPAGE="
 	https://qtile.org/
-	https://github.com/Gurjaka/qtile/
+	https://github.com/qtile/qtile/
+	https://github.com/Gurjaka/qtile/tree/animations-wlroots
+	https://github.com/qtile/qtile/pull/5963
 "
-EGIT_REPO_URI="https://github.com/Gurjaka/qtile.git"
-EGIT_BRANCH="animations-wlroots"
+# Default: upstream master. With USE=animations src_unpack switches to
+# Gurjaka's animations-wlroots branch (qtile PR 5963).
+EGIT_REPO_URI="https://github.com/qtile/qtile.git"
+EGIT_BRANCH="master"
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="pulseaudio wayland"
+IUSE="animations pulseaudio wayland"
+REQUIRED_USE="animations? ( wayland )"
 
 DEPEND="
 	>=dev-python/cairocffi-1.7.0[${PYTHON_USEDEP}]
@@ -34,7 +39,6 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
-	!x11-wm/qtile
 	dev-python/dbus-fast[${PYTHON_USEDEP}]
 	dev-python/pygobject[${PYTHON_USEDEP}]
 	>=dev-python/xcffib-1.14.0[${PYTHON_USEDEP}]
@@ -71,6 +75,14 @@ EPYTEST_RERUNS=5
 : ${EPYTEST_TIMEOUT:=180}
 distutils_enable_tests pytest
 
+src_unpack() {
+	if use animations; then
+		EGIT_REPO_URI="https://github.com/Gurjaka/qtile.git"
+		EGIT_BRANCH="animations-wlroots"
+	fi
+	git-r3_src_unpack
+}
+
 python_prepare_all() {
 	distutils-r1_python_prepare_all
 
@@ -80,7 +92,7 @@ python_prepare_all() {
 src_compile() {
 	local -x CFFI_TMPDIR=${T}
 	# git-r3 does not export .git, so setuptools-scm can't detect the version
-	local -x SETUPTOOLS_SCM_PRETEND_VERSION="0.38.0.dev0+gurjaka.g${EGIT_VERSION:0:8}"
+	local -x SETUPTOOLS_SCM_PRETEND_VERSION="0.38.0.dev0+g${EGIT_VERSION:0:8}$(usev animations .animations)"
 	local DISTUTILS_CONFIG_SETTINGS_JSON="{\"backend\": \"$(usex wayland wayland x11)\"}"
 	distutils-r1_src_compile
 }
@@ -125,7 +137,7 @@ python_install_all() {
 }
 
 pkg_postinst() {
-	if use wayland; then
+	if use animations; then
 		elog "Window animations are disabled by default. To enable them, add this"
 		elog "to ~/.config/qtile/config.py, replacing any existing wl_animation line:"
 		elog
@@ -155,8 +167,5 @@ pkg_postinst() {
 		elog "This is a CarDGee overlay ebuild"
 		elog "A collection of ebuilds for my own personal use, that are not available on the portage tree."
 		elog "There is no support whatsoever, but if you find a bug, please file an issue."
-	else
-		elog "Window animations need the Wayland backend. Rebuild with USE=wayland"
-		elog "to use them."
 	fi
 }
